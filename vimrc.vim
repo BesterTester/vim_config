@@ -139,6 +139,7 @@ execute 'set viminfofile=' . g:vim_info_file       |" Set the viminfo for me
 set viminfo='50,<50,:100,/100,s10,h                |" Override system viminfo settings
 set undofile                                        " Enable persistent undo
 set undodir=~/awagner1/.vim/undodir                 " Set undo directory location
+set undolevels=100                                  " Maximum number of changes that can be undone.
 
 set autoread                                        " Auto-reload files changed outside vim
 
