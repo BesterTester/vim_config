@@ -193,10 +193,11 @@ function! ExtractCurrentSQL()
 
   " Create a new array with the spool commands and SQL statement
   let output_content = ['spool ' . g:spool_filename]
-  call add(output_content ,'set linesize 5000')  " Allow super long output
-  call add(output_content ,'set pagesize 50000') " Set header only on first page
   call add(output_content ,'ALTER SESSION SET NLS_DATE_FORMAT = "yyyy-mm-dd hh24:mi:ss";') " Set date format
   call add(output_content ,'ALTER SESSION SET NLS_TIMESTAMP_FORMAT = "YYYY-MM-DD HH24:MI:SS";') " Set time stamp format
+  call add(output_content ,'set linesize 5000')  " Allow super long output
+  call add(output_content ,'set pagesize 50000') " Set header only on first page
+  call add(output_content ,'set timing on') " Enable timing for SQL execution
 
   call add(output_content, '')                   " Add blank line for separation
 
