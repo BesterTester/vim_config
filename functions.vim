@@ -8,6 +8,7 @@ nnoremap    -k                      :call AddWordMatch()<CR>
 nnoremap    K                       :call SearchMatchPattern()<CR>
 nnoremap    <Leader>m               :call SendBufferViaEmail()<CR>
 nnoremap    <Leader>n               :call RenameFileInTab()<CR>
+vnoremap    -J               		    :call FormatAndInsertJSON()<CR>
 nnoremap    -c                      :call ToggleComment()<CR>
 vnoremap    -c                      :call ToggleComment()<CR>
 nnoremap    -n                      :call ToggleLineNumbers()<CR>
@@ -251,15 +252,32 @@ function! SendBufferViaEmail()
   " Prompt with email address to use
   " Use Vim variable or environment variable
   let l:default_email = get(g:, 'vim_default_email', 'andy.wagner3@vodafone.com')
-  "let l:default_email = g:vim_default_email
-  "  if empty(l:default_email)
-  "  let l:default_email = 'andy.wagner3@vodafone.com'
-  "endif
 
-  let l:email_address = input("Enter email address (default: " . l:default_email . "): ")
-  if empty(l:email_address)
-    let l:email_address = 'andy.wagner3@vodafone.com'
+  " Use inputdialog if available (Vim 8.2.3899+), otherwise use input with cancellation check
+  if exists('*inputdialog')
+    let l:email_address = inputdialog("Enter email address (default: " . l:default_email . "): ", l:default_email)
+    if l:email_address == -1
+      echo "Email send cancelled."
+      return
+    endif
+  else
+    " Fallback for older Vim versions using inputsave
+    call inputsave()
+    let l:email_address = input("Enter email address (default: " . l:default_email . "): ")
+    if empty(l:email_address)
+      " User either pressed Escape or just Enter
+      " We need to check if they pressed Escape by using inputrestore
+      call inputrestore()
+      " Since we can't distinguish, ask for confirmation
+      let l:confirm = confirm("Use default email (" . l:default_email . ")?", "&Yes\n&No", 1)
+      if l:confirm != 1
+        echo "Email send cancelled."
+        return
+      endif
+      let l:email_address = l:default_email
+    endif
   endif
+
   let g:buffer_file_name = expand("%:p")
   let cmd = 'echo " " | /usr/bin/mail -s "SQL Buffer File" -a ' . g:buffer_file_name .  " -r vf-de.ulm.operations@vodafone.com " . l:email_address
 

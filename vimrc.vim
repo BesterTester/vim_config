@@ -39,6 +39,8 @@ noremap     qs              q/
 nnoremap    *               *``
 nnoremap    #               #``
 
+nnoremap    gf              <C-w>gf                                     " Open file under cursor in a new tab
+
 execute     'nnoremap       ;r       :source ' . g:vim_rc_file|         " Quick saving and loading of config files
 
 tnoremap    -e              <C-\><C-n><C-w>w                            " Exit terminal mode keep tab open and switch to other window
@@ -65,6 +67,7 @@ set runtimepath+=~/awagner1/.vim
 " filetype plugin on                                  " Enable plugins and load plugin for the detected file type.
 " filetype indent on                                  " Load an indent file for the detected file type.
 filetype plugin indent on
+set isfname+=32                                       " Add Space as possible part of a filename
 
 " Syntax and colors
 syntax on                                           " Set syntax on and color scheme
